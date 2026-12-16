@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2025-2026 Kaptain contributors (Fred Cooke) */
+
+/* The whole of the site's styling: the fonts the dashboard names first,
+   served from here and not fetched from anywhere else, then the dashboard's
+   own stylesheet, then the page around it. */
+
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans-condensed/latin-500.css";
+@import "@fontsource/ibm-plex-sans-condensed/latin-600.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "dashboard-kaptain-ui-components/style.css";
+
+/* The page is the dashboard and nothing else: it fills the window, and the
+   grid scrolls inside it. The background is the dashboard's own for each
+   theme, so nothing flashes white before it draws. */
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #f2f3f5;
+}
+
+@media (prefers-color-scheme: dark) {
+  body { background: #0f1114; }
+}

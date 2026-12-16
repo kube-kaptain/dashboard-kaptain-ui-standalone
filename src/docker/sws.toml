@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Kaptain contributors (Fred Cooke)
+#
+# The dashboard site's server settings. The port, the fallback page and the
+# rest are set in the Dockerfile. What is here is what can only be said here:
+# the response headers.
+
+[general]
+root = "/public"
+
+[advanced]
+
+# A rule's source is matched against the whole path, slash first, and a later
+# rule's header replaces an earlier one's. So: everything first, then what
+# differs.
+
+# Everything: what the page may load, and from where. It loads its own files
+# and nothing else. Images and fonts may also be data URIs, which is how the
+# logo and the out-of-date pattern arrive. Styles set on elements are allowed
+# because column widths and meters are set that way.
+#
+# The page, and anything else not named for its contents, is asked for again
+# each time, so a new release is seen at once.
+[[advanced.headers]]
+source = "**"
+[advanced.headers.headers]
+Content-Security-Policy = "default-src 'self'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "no-referrer"
+Cache-Control = "no-cache"
+
+# Files under assets are named for their contents, so one never changes
+# under its name and can be kept for good.
+[[advanced.headers]]
+source = "/assets/**"
+[advanced.headers.headers]
+Cache-Control = "public, max-age=31536000, immutable"
