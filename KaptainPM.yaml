@@ -1,0 +1,40 @@
+apiVersion: kaptain.org/1.39
+kind: kubernetes-app-docker-dockerfile
+metadata:
+  description: "The Kaptain dashboard as a standalone static site."
+
+spec:
+  layers:
+    - layerset-node-pnpm-build:[1.1]
+  global:
+    release:
+      versioning:
+        maxParts: '2'
+  main:
+    generators:
+      workload:
+        type: deployment
+        # It serves files and keeps nothing, so any number can run. One is
+        # enough to begin with.
+        replicas: 1
+        container:
+          port: 8080
+          resources:
+            memory: 32Mi
+            cpuRequest: 10m
+      service:
+        enabled: true
+    hooks:
+      postDockerTests: .github/bin/test-docker-image.bash
+
+user-data:
+  node-pnpm-build:
+    # The dashboard's components, which are published as an image and not
+    # to a registry.
+    packagesFromImages:
+      - image: ghcr.io/kube-kaptain/dashboard/dashboard-kaptain-ui-components:1.1@sha256:737de7ce965d59b159f2a2b49f35ed7fcd7298f97793d57daa34be699d8f5b3d
+        file: /dashboard-kaptain-ui-components.tgz
+    # The built site, for the Dockerfile to copy onto the server.
+    copyToContext:
+      - from: site
+        to: site
