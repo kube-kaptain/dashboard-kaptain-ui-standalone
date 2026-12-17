@@ -23,6 +23,8 @@ spec:
           resources:
             memory: 32Mi
             cpuRequest: 10m
+        security:
+          imagePullSecrets: DISABLED
       service:
         enabled: true
     hooks:
