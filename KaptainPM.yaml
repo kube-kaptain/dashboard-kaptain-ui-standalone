@@ -19,9 +19,12 @@ spec:
         replicas: 1
         container:
           port: 8080
+          imageReferenceStyle: project-name-prefixed-combined
           resources:
             memory: 32Mi
             cpuRequest: 10m
+        security:
+          imagePullSecrets: DISABLED
       service:
         enabled: true
     hooks:
@@ -32,7 +35,7 @@ user-data:
     # The dashboard's components, which are published as an image and not
     # to a registry.
     packagesFromImages:
-      - image: ghcr.io/kube-kaptain/dashboard/dashboard-kaptain-ui-components:1.1@sha256:737de7ce965d59b159f2a2b49f35ed7fcd7298f97793d57daa34be699d8f5b3d
+      - image: ghcr.io/kube-kaptain/dashboard/dashboard-kaptain-ui-components:1.2@sha256:4b2e0c0697a75776f0ec1ac913296415737afc4bfb6723c20e8f2614568c3675
         file: /dashboard-kaptain-ui-components.tgz
     # The built site, for the Dockerfile to copy onto the server.
     copyToContext:
