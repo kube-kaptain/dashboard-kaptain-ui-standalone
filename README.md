@@ -1,24 +1,21 @@
 # Dashboard Kaptain UI Standalone
 
-The Kaptain dashboard as a standalone static site.
+The Kaptain dashboard as a standalone static site for users without backstage.
 
 
-## What It Is
+## Single Page App 
 
-One page that shows
+One page consisting of the contents of 
 [dashboard-kaptain-ui-components](https://github.com/kube-kaptain/dashboard-kaptain-ui-components)
-filling the window, served by
+filling the entire window, and served by
 [image-static-web-server](https://github.com/kube-kaptain/image-static-web-server).
-It comes with a Deployment and a Service.
 
-It expects the api at `/api` on its own origin. Whatever routes requests to
-this site routes that path to
-[dashboard-kaptain-api](https://github.com/kube-kaptain/dashboard-kaptain-api).
-[dashboard-kaptain-product](https://github.com/kube-kaptain/dashboard-kaptain-product)
-does that with an HTTPRoute.
+The `HTTPRoute` in this project works in conjunction with two other `HTTPRoute`
+manifests stored in the api project. This one claims / and the others being
+more specific carve out `/api` and `/api/v1/ingest` of the same host name.
 
 
-## Addresses
+## Paths and Query Params
 
 What is shown is kept in the address, so a view can be linked to:
 
@@ -28,15 +25,15 @@ What is shown is kept in the address, so a view can be linked to:
 ?at=<time>&strategy=<id>&view=<mode>&sort=<key>&filter=<text>
 ```
 
-A path that is no file is answered with the page, which then reads it.
+There are no files/folders at /pipelines/ or /environments/ etc - the page is served and the javascript reads the path and uses it to display the correct view.
 
 
-## What the Server Sends
+## Served Content
 
-| Path          | Kept by a browser                | Why                                           |
-|---------------|----------------------------------|-----------------------------------------------|
-| `/assets/...` | For good                         | Each file is named for its contents           |
-| Anything else | Asked for again each time        | So a new release is seen at once              |
+| Path          | Kept by a browser         | Why                                 |
+|---------------|---------------------------|-------------------------------------|
+| `/assets/...` | For good                  | Each file is named for its contents |
+| Anything else | Asked for again each time | So a new release is seen at once    |
 
 Every answer carries a content security policy: the page loads its own files
 and nothing else. The fonts are served from here too.
