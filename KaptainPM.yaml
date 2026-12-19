@@ -21,8 +21,9 @@ spec:
           port: 8080
           imageReferenceStyle: project-name-prefixed-combined
           resources:
-            memory: 32Mi
-            cpuRequest: 10m
+            memory: ${DashboardKaptainUiStandalone/Memory}
+            cpuRequest: ${DashboardKaptainUiStandalone/CpuRequest}
+            ephemeralStorage: ${DashboardKaptainUiStandalone/EphemeralStorage}
         security:
           imagePullSecrets: DISABLED
       service:

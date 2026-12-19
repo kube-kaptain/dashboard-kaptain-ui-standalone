@@ -45,6 +45,16 @@ The page, script and stylesheet are compressed when the site is built.
 The container runs as user 4242 on port 8080, with a read-only root.
 
 
+## Configuration
+
+| Token                                                                | Default                | Description                           |
+|----------------------------------------------------------------------|------------------------|---------------------------------------|
+| `DashboardKaptainUiStandalone/CpuRequest`                            | `10m`                  | CPU requested                         |
+| `DashboardKaptainUiStandalone/Memory`                                | `32Mi`                 | Memory requested, and the limit       |
+| `DashboardKaptainUiStandalone/EphemeralStorage`                      | `60Mi`                 | Scratch disk requested, and the limit |
+| `DashboardKaptainUiStandalone/EnvironmentDockerRegistryAndNamespace` | `ghcr.io/kube-kaptain` | Where the image is pulled from        |
+
+
 ## Dependencies and Their Age
 
 The build is done by
