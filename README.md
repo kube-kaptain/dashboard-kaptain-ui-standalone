@@ -49,8 +49,8 @@ The container runs as user 4242 on port 8080, with a read-only root.
 
 | Token                                                                | Default                | Description                           |
 |----------------------------------------------------------------------|------------------------|---------------------------------------|
-| `DashboardKaptainUiStandalone/CpuRequest`                            | `10m`                  | CPU requested                         |
-| `DashboardKaptainUiStandalone/Memory`                                | `32Mi`                 | Memory requested, and the limit       |
+| `DashboardKaptainUiStandalone/CpuRequest`                            | `5m`                  | CPU requested                         |
+| `DashboardKaptainUiStandalone/Memory`                                | `20Mi`                 | Memory requested, and the limit       |
 | `DashboardKaptainUiStandalone/EphemeralStorage`                      | `60Mi`                 | Scratch disk requested, and the limit |
 | `DashboardKaptainUiStandalone/EnvironmentDockerRegistryAndNamespace` | `ghcr.io/kube-kaptain` | Where the image is pulled from        |
 
