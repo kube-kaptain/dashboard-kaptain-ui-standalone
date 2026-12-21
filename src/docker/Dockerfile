@@ -19,6 +19,7 @@ ENV SERVER_COMPRESSION=false
 # How long a browser may keep each file is set in sws.toml, not by the
 # server's own rules, which would let it keep the page itself.
 ENV SERVER_CACHE_CONTROL_HEADERS=false
+ENV SERVER_DISABLE_SYMLINKS=false
 ENV SERVER_LOG_LEVEL=warn
 
 # A number, not a name: a pod's runAsNonRoot needs a numeric user that is

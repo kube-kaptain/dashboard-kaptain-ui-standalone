@@ -52,6 +52,7 @@ The container runs as user 4242 on port 8080, with a read-only root.
 | `DashboardKaptainCommon/Hostname`                                    | No default, **required** | The host name the dashboard is at         |
 | `DashboardKaptainCommon/GatewayNamespace`                            | No default, **required** | The namespace of the Gateway to attach to |
 | `DashboardKaptainCommon/GatewayName`                                 | No default, **required** | That Gateway's name                       |
+| `DashboardKaptainUiStandalone/TitlePrefix`                           | `Your`                   | What goes in front of "Kaptain Dashboard" |
 | `DashboardKaptainUiStandalone/CpuRequest`                            | `5m`                     | CPU requested                             |
 | `DashboardKaptainUiStandalone/Memory`                                | `20Mi`                   | Memory requested, and the limit           |
 | `DashboardKaptainUiStandalone/EphemeralStorage`                      | `60Mi`                   | Scratch disk requested, and the limit     |
@@ -59,6 +60,10 @@ The container runs as user 4242 on port 8080, with a read-only root.
 
 The three `DashboardKaptainCommon` tokens are shared with the api, whose
 routes are on the same host name and Gateway.
+
+`TitlePrefix` is in the page's title and the browser tab's: "Acme's"
+gives "Acme's Kaptain Dashboard". Set it to nothing for the plain
+title. It is served as a file, `/config/title-prefix`, from the ConfigMap.
 
 
 ## Dependencies and Their Age

@@ -13,8 +13,46 @@ import { Dashboard } from 'dashboard-kaptain-ui-components';
 import type { View } from 'dashboard-kaptain-ui-components';
 import { addressForView, viewFromAddress } from './address';
 
+const TITLE = 'Kaptain Dashboard';
+
+// Where the server hands out what a site puts in front of the title. It is
+// a file of the pod's ConfigMap, holding those words and nothing else.
+const TITLE_PREFIX_PATH = '/config/title-prefix';
+
 function here(): string {
   return window.location.pathname + window.location.search;
+}
+
+// The title is shown as it stands at once, and gains its prefix when that
+// arrives. Nothing in front, or nothing to be had, leaves it as it stands.
+function useTitle(): string {
+  const [title, setTitle] = useState(TITLE);
+
+  useEffect(() => {
+    let current = true;
+    fetch(TITLE_PREFIX_PATH, { cache: 'no-store' })
+      .then((response) => {
+        // A path that is no file is answered with the page itself, which is
+        // what comes back where there is no ConfigMap. That is no prefix.
+        const type = response.headers.get('content-type') || '';
+        if (!response.ok || type.indexOf('text/html') >= 0) return '';
+        return response.text();
+      })
+      .then((text) => {
+        const prefix = text.trim();
+        if (!current || prefix === '' || prefix.indexOf('<') >= 0) return;
+        setTitle(prefix + ' ' + TITLE);
+        document.title = prefix + ' ' + TITLE;
+      })
+      .catch(() => {
+        // Without it the title is only plainer.
+      });
+    return () => {
+      current = false;
+    };
+  }, []);
+
+  return title;
 }
 
 function Site() {
@@ -22,6 +60,7 @@ function Site() {
   // lands on.
   const [visit, setVisit] = useState(0);
   const tab = useRef<string | null>(null);
+  const title = useTitle();
 
   useEffect(() => {
     const moved = () => {
@@ -47,6 +86,7 @@ function Site() {
   return (
     <Dashboard
       key={visit}
+      title={title}
       initialView={viewFromAddress(window.location.pathname, window.location.search)}
       onViewChange={follow}
     />

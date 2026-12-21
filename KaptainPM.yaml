@@ -24,6 +24,9 @@ spec:
             memory: ${DashboardKaptainUiStandalone/Memory}
             cpuRequest: ${DashboardKaptainUiStandalone/CpuRequest}
             ephemeralStorage: ${DashboardKaptainUiStandalone/EphemeralStorage}
+          mounts:
+            configmap:
+              path: /public/config
         security:
           imagePullSecrets: DISABLED
       service:
@@ -36,7 +39,7 @@ user-data:
     # The dashboard's components, which are published as an image and not
     # to a registry.
     packagesFromImages:
-      - image: ghcr.io/kube-kaptain/dashboard/dashboard-kaptain-ui-components:1.2@sha256:4b2e0c0697a75776f0ec1ac913296415737afc4bfb6723c20e8f2614568c3675
+      - image: ghcr.io/kube-kaptain/dashboard/dashboard-kaptain-ui-components:1.4@sha256:c1e1dfb4f7ff3ae66903d3e4ac1532c24fd3b52760d05cae361d131382c7a0c9
         file: /dashboard-kaptain-ui-components.tgz
     # The built site, for the Dockerfile to copy onto the server.
     copyToContext:
