@@ -1,0 +1,39 @@
+# Where a browser reaches the page and its files: everything on the
+# dashboard's host name that no longer path claims. The api has routes of its
+# own on the same host name, for /api and for /api/v1/ingest, and the longer
+# path wins wherever two would match.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ${ProjectName}
+  namespace: ${Environment}
+  labels:
+    app: ${ProjectName}
+    app.kubernetes.io/name: ${ProjectName}
+    app.kubernetes.io/version: "${Version}"
+    app.kubernetes.io/managed-by: Kaptain
+    app.kubernetes.io/part-of: ${ProductName}
+    kaptain.org/environment: ${Environment}
+    kaptain.org/product: ${ProductName}
+    kaptain.org/project-name: ${ProjectName}
+    kaptain.org/version: "${Version}"
+    kaptain.org/owner: kube-kaptain
+  annotations:
+    kaptain.org/source-repository: kube-kaptain/dashboard-kaptain-ui-standalone
+    kaptain.org/generated-by: Hand-authored
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: ${DashboardKaptainCommon/GatewayName}
+      namespace: ${DashboardKaptainCommon/GatewayNamespace}
+  hostnames:
+    - ${DashboardKaptainCommon/Hostname}
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: ${ProjectName}
+          port: 80
