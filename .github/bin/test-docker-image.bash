@@ -12,6 +12,8 @@
 #     view inside the page arrives
 #   - the script the page names, compressed and plain
 #   - the three paths the pod's probes ask for
+#   - the title's prefix, from a folder mounted where the pod's ConfigMap is
+#     and laid out as one is, and what is answered where there is none
 #
 # and each answer's headers are checked: the page must be asked for again
 # each time, a file named for its contents may be kept for good, and every
@@ -86,8 +88,19 @@ test_by_running() {
 
   check_user "${image}"
 
+  # A ConfigMap's folder exactly as the kubelet lays it out in a pod: the
+  # file in a folder named for when it was written, ..data a link to that
+  # folder, and each key a link into ..data.
+  local config_dir="${work_dir}/config"
+  local written="..2026_12_21_11_23_27.1234567890"
+  rm -rf "${config_dir}"
+  mkdir -p "${config_dir}/${written}"
+  printf '%s' "Acme's" > "${config_dir}/${written}/title-prefix"
+  ln -s "${written}" "${config_dir}/..data"
+  ln -s ..data/title-prefix "${config_dir}/title-prefix"
+
   "${IMAGE_BUILD_COMMAND}" run -d --name "${CONTAINER_NAME}" --platform "${platform}" \
-    --read-only -p 127.0.0.1::8080 "${image}" > /dev/null
+    --read-only -v "$(cd "${config_dir}" && pwd):/public/config:ro" -p 127.0.0.1::8080 "${image}" > /dev/null
   local address
   address=$("${IMAGE_BUILD_COMMAND}" port "${CONTAINER_NAME}" 8080/tcp | head -1)
   local base="http://${address}"
@@ -139,8 +152,22 @@ test_by_running() {
     grep -q '^ok$' "${work_dir}/body" || fail "/${probe} answered with something other than its own file"
   done
 
+  # The title's prefix is the ConfigMap's file as it is, asked for again each
+  # time so that a change to it is seen.
+  status=$(fetch "${base}/config/title-prefix")
+  [[ "${status}" == "200" ]] || fail "/config/title-prefix answered ${status}"
+  [[ "$(cat "${work_dir}/body")" == "Acme's" ]] || fail "/config/title-prefix did not answer with the mounted file"
+  header_has "cache-control" "no-cache" || fail "the title's prefix may be kept by a browser"
+  header_has "content-type" "text/html" && fail "the title's prefix is served as a page"
+
+  # Where the ConfigMap has no such file the page is answered, as for any
+  # path that is no file. The page tells that apart by its type.
+  status=$(fetch "${base}/config/no-such-file")
+  [[ "${status}" == "200" ]] || fail "a file the ConfigMap does not have answered ${status}"
+  header_has "content-type" "text/html" || fail "a file the ConfigMap does not have was not answered with the page"
+
   cleanup
-  echo "  serves the page, its files and the probes, with the headers wanted, as ${WANTED_USER}, read-only"
+  echo "  serves the page, its files, the probes and the title's prefix, with the headers wanted, as ${WANTED_USER}, read-only"
 }
 
 test_without_running() {
