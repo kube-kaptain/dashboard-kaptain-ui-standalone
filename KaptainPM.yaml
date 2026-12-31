@@ -39,7 +39,7 @@ user-data:
     # The dashboard's components, which are published as an image and not
     # to a registry.
     packagesFromImages:
-      - image: ghcr.io/kube-kaptain/dashboard/dashboard-kaptain-ui-components:1.4@sha256:c1e1dfb4f7ff3ae66903d3e4ac1532c24fd3b52760d05cae361d131382c7a0c9
+      - image: ghcr.io/kube-kaptain/dashboard/dashboard-kaptain-ui-components:1.5@sha256:1cdc322d4f37c5b530346240d444122287423109511fa75aa125af6e075b5f91
         file: /dashboard-kaptain-ui-components.tgz
     # The built site, for the Dockerfile to copy onto the server.
     copyToContext:
